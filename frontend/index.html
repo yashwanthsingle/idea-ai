@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idea AI - Dataset-to-Project AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-container" id="logoBtn">
+        <div class="logo-mark">iA</div>
+        <div class="brand-name">idea AI<span class="brand-tag">Dataset-to-Project</span></div>
+      </div>
+      <div id="headerActions" style="display: none;">
+        <button id="backBtn" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Search Dashboard
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="viewSearch" class="view-section">
+      <div class="hero-section">
+        <h1>Instantly Scaffold Your Next ML Project</h1>
+        <p>Search Kaggle or Hugging Face datasets. Select one. Our AI creates complete project structures, interactive visualizations, resume bullet points, and research opportunities.</p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="visitorCount">0</span>
+              <span class="stat-label">People using this website</span>
+            </div>
+          </div>
+
+        <div class="input-tabs" id="inputTabs">
+          <button class="input-tab active" data-target="kaggle">Kaggle Search</button>
+          <button class="input-tab" data-target="huggingface">Hugging Face</button>
+          <button class="input-tab" data-target="upload">Upload File</button>
+          <button class="input-tab" data-target="custom-link">Custom Link</button>
+        </div>
+
+        <div id="input-kaggle" class="input-pane active">
+          <form id="searchForm" class="search-form">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="searchInput" placeholder="Enter keywords (e.g. 'housing prices', 'churn')..." required>
+              <button type="submit" id="searchSubmitBtn" class="search-btn">Search <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
+          </form>
+          <div id="historyContainer" class="history-container" style="display: none;">
+            <div class="history-header">
+              <span class="history-label">Recent Searches:</span>
+              <button type="button" id="historyClearBtn" class="history-clear-btn" title="Clear current search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="historyTags" class="history-tags"></div>
+          </div>
+        </div>
+
+        <div id="input-huggingface" class="input-pane">
+          <form id="hfForm" class="search-form">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/><circle cx="12" cy="12" r="3"/></svg>
+              <input type="text" id="hfInput" placeholder="Search Hugging Face datasets (e.g. 'sentiment', 'image classification')..." required>
+              <button type="submit" id="hfSubmitBtn" class="search-btn">Search <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
+          </form>
+        </div>
+
+        <div id="input-upload" class="input-pane">
+          <form id="uploadForm" class="search-form">
+            <div class="search-input-wrapper" style="padding: 12px; flex-direction: column; align-items: stretch;">
+              <input type="file" id="fileInput" accept=".csv, .xls, .xlsx" required style="margin-bottom: 10px;">
+              <button type="submit" id="uploadBtn" class="search-btn" style="width: 100%; justify-content: center;">Upload & Preview</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="input-custom-link" class="input-pane">
+          <form id="customLinkForm" class="search-form">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="url" id="customLinkInput" placeholder="Enter GitHub, S3, or GCS raw CSV/Excel URL..." required>
+              <button type="submit" id="customLinkBtn" class="search-btn">Fetch Data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="errorToast" class="error-toast" style="display: none;">
+        <div class="error-content">
+          <strong>Operation Failed</strong>
+          <p id="errorMessage"></p>
+        </div>
+        <button id="errorDismissBtn">Dismiss</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="datasets-column">
+          <div class="section-header">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              Dataset Search Results
+            </h2>
+            <span id="datasetCount" class="count-badge">0 datasets found</span>
+          </div>
+          <div id="datasetsList" class="datasets-list">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <h3>No results to display</h3>
+              <p>Use the search bar above with general ML keywords to discover dataset opportunities.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="saved-column">
+          <div class="section-header">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Saved Blueprints
+            </h2>
+          </div>
+          <div id="savedList" class="saved-list">
+            <div class="empty-state-small">No saved blueprints yet. Create your first blueprint to cache and display it here.</div>
+          </div>
+          <div class="feedback-card feedback-card-side">
+            <div class="feedback-card-header">
+              <div>
+                <h3>Submit your details</h3>
+                <p>Share your contact info and a short note so visitors can review your submission.</p>
+              </div>
+            </div>
+            <form id="feedbackForm" class="feedback-form">
+              <div class="feedback-form-row">
+                <label for="feedbackName">Name</label>
+                <input type="text" id="feedbackName" placeholder="Your name" required>
+              </div>
+              <div class="feedback-form-row">
+                <label for="feedbackEmail">Email</label>
+                <input type="email" id="feedbackEmail" placeholder="you@example.com" required>
+              </div>
+              <div class="feedback-form-row">
+                <label for="feedbackMessage">Message</label>
+                <textarea id="feedbackMessage" rows="3" placeholder="Tell us what you'd like people to know..."></textarea>
+              </div>
+              <div class="feedback-actions">
+                <button type="submit" class="search-btn">Send Details</button>
+                <span id="feedbackStatus" class="feedback-status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewWorkspace" class="view-section" style="display: none;">
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h1 id="wsTitle">Dataset Title</h1>
+          <div class="ws-meta">
+            <span id="wsRef">owner/dataset</span>
+            <span id="wsSize">Size: 0MB</span>
+            <span id="wsVotes">Votes: 0</span>
+            <a id="wsLink" href="#" target="_blank">View Source</a>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button id="viewPreviewBtn" class="search-btn" style="padding: 0.5rem 1.2rem; font-size: 0.8rem; display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview Data
+          </button>
+          <span class="status-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Blueprint Synced
+          </span>
+        </div>
+      </div>
+
+      <div id="previewModal" class="preview-modal" style="display: none;">
+        <div class="preview-modal-content">
+          <div class="preview-header">
+            <h3>Dataset Preview (First 5 Rows)</h3>
+            <button id="closePreviewBtn" class="close-btn">&times;</button>
+          </div>
+          <div class="table-container">
+            <table class="preview-table">
+              <thead><tr id="previewThead"></tr></thead>
+              <tbody id="previewTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-nav" id="tabsNav">
+        <button class="tab-btn active" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Dataset Specs
+        </button>
+        <button class="tab-btn" data-tab="ideas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+          ML Projects
+        </button>
+        <button class="tab-btn" data-tab="roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Step Roadmap
+        </button>
+        <button class="tab-btn" data-tab="vis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          Visualizations
+        </button>
+      </div>
+
+      <div class="tab-contents">
+        <div id="tab-overview" class="tab-pane active">
+          <div class="overview-grid">
+            <div class="overview-main">
+              <div class="card">
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  Executive Summary
+                </h3>
+                <p id="ovSummary"></p>
+              </div>
+              <div class="card">
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Data Usability & Quality
+                </h3>
+                <p id="ovQuality"></p>
+              </div>
+            </div>
+            <div class="overview-sidebar">
+              <div class="card">
+                <h3>Target Features</h3>
+                <div id="ovFeatures" class="tags-container"></div>
+              </div>
+              <div class="card">
+                <h3>Target Variables</h3>
+                <ul id="ovTargets" class="list-container"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-ideas" class="tab-pane" style="display: none;">
+          <div id="ideasGrid" class="ideas-grid"></div>
+        </div>
+
+        <div id="tab-roadmap" class="tab-pane" style="display: none;">
+          <div class="roadmap-grid">
+            <div class="roadmap-timeline">
+              <div class="card">
+                <h3>Execution Timeline</h3>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">A sequentially mapped pathway demonstrating the best practices.</p>
+                <div id="roadmapSteps" class="steps-list"></div>
+              </div>
+            </div>
+            <div class="roadmap-detail">
+              <div class="card" id="roadmapContent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-vis" class="tab-pane" style="display: none;">
+          <div id="visGrid" class="vis-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
